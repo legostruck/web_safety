@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Safety Scanner</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="title">
+            <i class="fas fa-shield-heart icon"></i>
+            <h1>WebSafe</h1>
+        </div>
+        <div class="subtitle">Make sure your browsing is safe and secure :> </div>
+    </div>
+    
+    <div class="content">
+        <div class="website-info">
+            <div class="current-site">
+                <span class="label">Current Site:</span>
+                <span class="url" id="current-url">Loading...</span>
+            </div>
+        </div>
+        
+        <div class="safety-score">
+            <div class="score-display">
+                <div class="score-circle" id="score-circle">
+                    <div class="score-bubble">
+                        <span class="score-number" id="score-number">--</span>
+                        <span class="score-text">Safety Score</span>
+                    </div>
+                    <div class="score-emoji" id="score-emoji">🤔</div>
+                </div>
+            </div>
+            
+            <div class="status-indicator">
+                <span class="status-text" id="status-text">
+                    <span class="status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </span>
+                    <span class="status-message">Analyzing...</span>
+                </span>
+                <div class="loading-spinner" id="loading-spinner"></div>
+            </div>
+        </div>
+        
+        <div class="threat-details" id="threat-details" style="display: none;">
+            <h3>Security Analysis</h3>
+            <div class="threat-item">
+                <span class="threat-label">Malware:</span>
+                <span class="threat-value" id="malware-status">Clean</span>
+            </div>
+            <div class="threat-item">
+                <span class="threat-label">Phishing:</span>
+                <span class="threat-value" id="phishing-status">Clean</span>
+            </div>
+            <div class="threat-item">
+                <span class="threat-label">Suspicious:</span>
+                <span class="threat-value" id="suspicious-status">Clean</span>
+            </div>
+            <div class="threat-item">
+                <span class="threat-label">Last Scan:</span>
+                <span class="threat-value" id="last-scan">--</span>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button class="rescan-btn" id="rescan-btn">
+                <i class="fas fa-sparkles"></i>
+                Check Again
+            </button>
+            <button class="explain-btn" id="explain-btn">
+                <i class="fas fa-chart-simple"></i>
+                Show Details
+            </button>
+            <div id="explanation-panel" style="display:none;">
+                <h4>
+                    <i class="fas fa-magnifying-glass-chart"></i>
+                    Score Analysis
+                </h4>
+                <ul id="score-breakdown"></ul>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+:root {
+    --primary: #FFB5E8;
+    --secondary: #B5DEFF;
+    --accent: #FFF5BA;
+    --success: #B5EAD7;
+    --warning: #FFE3B5;
+    --danger: #FFCBD1;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FDF6F9;
+    --text-primary: #4A4A4A;
+    --text-secondary: #6B6B6B;
+    --text-light: #8E8E8E;
+    --shadow-sm: 0 2px 8px rgba(255, 181, 232, 0.1);
+    --shadow-md: 0 4px 12px rgba(255, 181, 232, 0.15);
+    --shadow-lg: 0 8px 24px rgba(255, 181, 232, 0.2);
+}
+
+body {
+    width: 340px;
+    max-height: 580px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.2) 100%);
+    animation: shimmer 3s infinite;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.title h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    font-size: 14px;
+    color: white;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.icon {
+    font-size: 28px;
+    color: white;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+}
+
+.content {
+    padding: 24px;
+}
+
+.current-site {
+    background: var(--bg-secondary);
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.current-site:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.url {
+    color: var(--text-secondary);
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 3px solid var(--primary);
+}
+
+.score-circle.safe {
+    border-color: var(--success);
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.score-circle.warning {
+    border-color: var(--warning);
+    background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+}
+
+.score-circle.danger {
+    border-color: var(--danger);
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+}
+
+.score-circle:hover {
+    transform: scale(1.05) translateY(-5px);
+}
+
+.score-bubble {
+    text-align: center;
+    z-index: 1;
+}
+
+.score-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.score-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-emoji {
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+.status-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.status-text.safe { color: var(--success); }
+.status-text.warning { color: var(--warning); }
+.status-text.danger { color: var(--danger); }
+
+.threat-details, #explanation-panel {
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.threat-details:hover, #explanation-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.threat-details h3, #explanation-panel h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.threat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.threat-item:last-child {
+    border-bottom: none;
+}
+
+.threat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.threat-value {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.threat-value.clean {
+    background: var(--success);
+    color: #1a7355;
+}
+
+.threat-value.detected {
+    background: var(--danger);
+    color: #9b2c2c;
+}
+
+.threat-value.suspicious {
+    background: var(--warning);
+    color: #975a16;
+}
+
+.actions {
+    padding: 0 0 24px;
+}
+
+.rescan-btn, .explain-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.rescan-btn:hover, .explain-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.rescan-btn:active, .explain-btn:active {
+    transform: translateY(1px);
+}
+
+#score-breakdown {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#score-breakdown li {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 16px;
+    background: var(--bg-primary);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+#score-breakdown li:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+}
+
+.score-value {
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.score-value.positive {
+    background: var(--success);
+    color: #1a7355;
+}
+
+.score-value.negative {
+    background: var(--danger);
+    color: #9b2c2c;
+}
+
+.score-value.neutral {
+    background: var(--secondary);
+    color: #2b5797;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(-5deg); }
+    100% { transform: translateX(100%) rotate(5deg); }
+}
+
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    opacity: 0.8;
+    animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--bg-secondary);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
